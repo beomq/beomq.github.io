@@ -1,0 +1,51 @@
+.sun, [data-theme="dark"] .moon { display: none; }
+[data-theme="dark"] .sun { display: block; }
+#modes {
+  position: absolute;
+  inset: 76px max(var(--space), (100% - 1120px) / 2) auto auto;
+  padding: 8px;
+  width: 168px;
+  margin: 0;
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 36px #0002;
+}
+#modes button { border-radius: 8px; min-height: 44px; width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 4px 12px; }
+#modes button:hover, #modes [aria-pressed="true"] { background: var(--hover); }
+#modes [aria-pressed="true"]::after { content: ""; width: 6px; height: 12px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-2px); }
+#modes button:focus-visible { outline-offset: -2px; }
+html:has(dialog[open]) { overflow: hidden; }
+dialog {
+  width: min(100% - 32px, 460px);
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  background: transparent;
+  color: #f7f5ed;
+  border: 0;
+  --accent: #98baff;
+  --ink: #f7f5ed;
+  --hover: #393936;
+}
+dialog::backdrop { background: #10100ff0; }
+dialog .icon { background: #262624; border: 1px solid #747471; }
+dialog form { display: flex; justify-content: flex-end; padding: 6px; }
+.screen { display: grid; place-items: center; text-align: center; height: max(100px, min(76dvh, 100dvh - 200px, 790px)); }
+.screen img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.paging { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 6px 8px; }
+.paging button { flex: none; }
+.paging button:first-child svg { transform: rotate(90deg); }
+.paging button:last-child svg { transform: rotate(-90deg); }
+output { font-size: 16px; text-align: center; font-variant-numeric: tabular-nums; text-wrap: balance; }
+@media (max-width: 760px) {
+  #modes { top: 64px; }
+}
+@media (max-width: 540px) {
+  #modes { position: fixed; inset: auto 12px max(12px, env(safe-area-inset-bottom)); width: auto; }
+  #modes::backdrop { background: #1117; }
+}
+@media (max-width: 360px) {
+  output { font-size: 15px; }
+}

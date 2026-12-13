@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko" id="top">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Flutter로 앱을 만드는 이범석입니다. 여행 앱 모여행과 집중 타이머 몰두, 팀원들과 출시한 밴드 합동 공연 앱 하이파이브를 소개합니다.">
+    <title>이범석 · Flutter 개발자 | Beomseok Lee</title>
+    <link rel="icon" href="mark.svg" type="image/svg+xml">
+    <link rel="preload" as="font" href="fonts/newsreader.woff2" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="work.css">
+    <link rel="stylesheet" href="controls.css">
+    <script src="controls.js" defer></script>
+    <script src="drawing.js" defer></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 2v19m-7-7 7 7 7-7"/></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+      <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 8 6a1.6 1.6 0 0 0 2 0l8-6"/></symbol>
+      <symbol id="github" viewBox="0 0 24 24"><path d="M9 22v-3.4c-4 .9-4-1.9-5.5-2.4M15 22v-4a3.5 3.5 0 0 0-1-2.5c3.3-.4 6.8-1.6 6.8-7.1a5.5 5.5 0 0 0-1.5-3.8 5.3 5.3 0 0 0-.1-3.7S18 0 15 2.3a13.5 13.5 0 0 0-6 0C6 0 4.8.9 4.8.9a5.3 5.3 0 0 0-.1 3.7 5.5 5.5 0 0 0-1.5 3.8c0 5.5 3.5 6.7 6.8 7.1A3.5 3.5 0 0 0 9 18v1"/></symbol>
+    </svg>
+
+    <header class="wrap">
+      <a class="signature" href="#top" aria-label="이범석, 맨 위로">bq<span>.</span></a>
+      <nav aria-label="주요 메뉴" lang="en">
+        <a href="#projects">Apps</a>
+        <a href="#about">About</a>
+        <a href="#packages">Open source</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="theme" hidden>
+        <button class="icon" id="theme" type="button" aria-label="화면 테마 선택" title="화면 테마 선택" popovertarget="modes">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14a9 9 0 0 1-10.5-11A9.2 9.2 0 1 0 20.5 14Z"/></svg>
+        </button>
+        <div popover id="modes" role="group" aria-label="화면 테마">
+          <button type="button" value="dark">다크</button>
+          <button type="button" value="light">라이트</button>
+          <button type="button" value="system">기기 설정</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="intro" aria-labelledby="name">
+        <div class="bio">
+          <div class="identity"><img src="images/portrait.webp" alt="" width="44" height="44">이범석 <span>/</span> <span lang="en">Flutter Developer</span></div>
+          <h1 id="name" lang="en">Beomseok <em>Lee</em><span>.</span></h1>
+          <p>안녕하세요. 앱을 만들고 베이스를 연주하는 이범석이에요.<br><strong>모여행</strong>과 <strong>몰두</strong>는 혼자, <strong>하이파이브</strong>는 팀원들과 함께 출시했어요.</p>
+          <div class="actions">
+            <a class="primary" href="#projects">만든 앱 보기 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="icon" href="https://github.com/beomq" aria-label="이범석 GitHub" title="GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
+            <a class="icon" href="mailto:dlqjarksdo@gmail.com" aria-label="이범석에게 이메일 보내기" title="이메일 보내기"><svg aria-hidden="true"><use href="#mail"/></svg></a>
+          </div>
+        </div>
+        <button class="drawing" type="button" title="다음 선 그림 보기" aria-label="다음 선 그림 보기" hidden>
+          <canvas width="1368" height="1266" aria-hidden="true"></canvas>
+          <span class="shuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3.5-1.4 5-3.4m4-5.2C15.5 7.4 16 6 19 6h2m-3-3 3 3-3 3"/></svg></span>
+        </button>
+      </section>
+
+      <section id="projects" aria-labelledby="selected">
+        <h2 id="selected" lang="en"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="7" y="7" width="19" height="29" rx="5" transform="rotate(-16 16 21)"/><rect x="16" y="6" width="19" height="29" rx="5" transform="rotate(16 25 21)"/></svg>My apps</h2>
+        <div class="projects">
+          <article>
+            <a class="preview travel" href="images/trips.webp" aria-label="모여행 앱 화면 크게 보기" title="모여행 앱 화면 크게 보기">
+              <img src="images/trips.webp" alt="모여행 여행 목록" width="706" height="1534">
+              <img src="images/dashboard.webp" alt="도쿄 여행의 날씨, 환율과 예산" width="706" height="1534">
+              <img hidden src="images/schedule.webp" alt="날짜별 여행 일정" width="706" height="1534">
+              <span><svg aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+            <h3><img src="images/moyeo.webp" width="40" height="40" alt="">모여행</h3>
+            <p>친구들과 가고 싶은 곳을 모아 투표하고, 여행이 끝나면 함께 쓴 돈을 나눠요. 같이 떠나지 못한 가족도 초대하면 일정과 사진을 볼 수 있어요.</p>
+            <div class="links">
+              <a href="https://apps.apple.com/kr/app/모여행-moyeo/id6791827980">App Store <svg aria-hidden="true"><use href="#external"/></svg></a>
+              <a href="https://play.google.com/store/apps/details?id=com.beomseok.moyeo">Google Play <svg aria-hidden="true"><use href="#external"/></svg></a>
+            </div>
+            <details>
+              <summary>여행 일정을 바로 보여주려다 만난 문제</summary>
+              <p>앱을 열 때마다 기다리지 않도록 기기에 저장한 일정을 먼저 보여주고, 그동안 최신 일정을 받아와요. 그런데 기다리는 사이에 계정을 바꾸면 이전 계정의 일정이 뒤늦게 뜰 수 있었어요.</p>
+              <p>그래서 사용자와 여행별로 일정을 따로 저장해요. 새 일정이 도착할 때도 지금 보고 있는 여행과 계정이 맞는지 한 번 더 확인해요.</p>
+            </details>
+          </article>
+          <article>
+            <a class="preview timer" href="images/timer.webp" aria-label="몰두 앱 화면 크게 보기" title="몰두 앱 화면 크게 보기">
+              <img src="images/timer.webp" alt="몰두 집중 시간과 휴식 설정" width="706" height="1424">
+              <img src="images/groups.webp" alt="함께 집중할 모임 찾기" width="706" height="1424">
+              <img hidden src="images/garden.webp" alt="집중한 시간으로 키우는 정원" width="706" height="1424">
+              <span><svg aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+            <h3><img src="images/moldo.webp" width="40" height="40" alt="">몰두</h3>
+            <p>처음엔 쉬는 시간을 무작위로 정해 주는 타이머였어요. 지금은 집중한 만큼 정원을 가꾸고, 같은 목표를 가진 사람들과 모임도 만들 수 있어요.</p>
+            <div class="links">
+              <a href="https://apps.apple.com/kr/app/몰두-moldo/id6791817201">App Store <svg aria-hidden="true"><use href="#external"/></svg></a>
+              <a href="https://play.google.com/store/apps/details?id=com.beomseok.moldo">Google Play <svg aria-hidden="true"><use href="#external"/></svg></a>
+            </div>
+            <details>
+              <summary>화면을 끄면 타이머가 늦어지던 이유</summary>
+              <p>처음에는 1초마다 남은 시간을 줄였어요. 그런데 화면을 끄면 휴대폰이 앱을 잠시 멈추기도 해요. 그러면 종료 알림이 울려도 타이머에는 시간이 남아 있었죠.</p>
+              <p>이제는 시작할 때 끝날 시각을 정하고 그때 알림이 울리도록 해요. 앱을 다시 열면 끝날 시각에서 현재 시각을 빼서 남은 시간을 보여줘요.</p>
+            </details>
+          </article>
+          <article id="highfive">
+            <a class="preview" href="images/concert.webp" aria-label="하이파이브 디자인 시안 크게 보기" title="하이파이브 디자인 시안 크게 보기">
+              <img src="images/concert.webp" alt="하이파이브 공연 관리 홈 디자인" width="478" height="1024">
+              <img src="images/band.webp" alt="참여 밴드 프로필 디자인" width="479" height="1024">
+              <img src="images/setlist.webp" alt="공연 순서와 곡 목록 디자인" width="478" height="1024">
+              <span><svg aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+            <div>
+              <h3><img src="images/highfive.webp" width="40" height="40" alt="">하이파이브</h3>
+              <p>함께 공연할 밴드를 찾고, 어느 팀이 어떤 곡을 연주할지 정해요. 공연 당일엔 입구에서 관객의 티켓을 QR 코드로 확인할 수 있어요.</p>
+              <div class="links">
+                <a href="https://apps.apple.com/kr/app/highfive-%ED%95%98%EC%9D%B4%ED%8C%8C%EC%9D%B4%EB%B8%8C/id6827804884" aria-label="하이파이브 App Store">App Store <svg aria-hidden="true"><use href="#external"/></svg></a>
+                <a href="https://play.google.com/store/apps/details?id=com.ject.highfive&amp;hl=ko" aria-label="하이파이브 Google Play">Google Play <svg aria-hidden="true"><use href="#external"/></svg></a>
+                <a href="https://ject-study.github.io/highfive-5th-Client/" aria-label="하이파이브 공식 사이트">공식 사이트 <svg aria-hidden="true"><use href="#external"/></svg></a>
+              </div>
+              <details>
+                <summary>공연 문의 중에 연결이 끊긴다면?</summary>
+                <p>다시 연결되면 그사이 놓친 대화를 불러와요. 실시간으로 도착한 메시지가 대화 내역에도 들어 있을 수 있어서, 메시지마다 붙은 고유 번호를 비교해 한 번씩만 보여줘요.</p>
+              </details>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="split" id="about" aria-labelledby="experience">
+        <h2 id="experience" lang="en">About me</h2>
+        <div>
+          <article>
+            <h3>낯선 분야는 현장에서 배워요</h3>
+            <p>에임비랩에서 농가용 앱을 처음 맡았을 때는 사료를 주문할 시점을 어떻게 정하는지 궁금했어요. 직접 농장에 찾아가 농장주에게 평소 주문 과정을 물어봤어요.</p>
+            <p>이야기를 듣다 보니 사료가 얼마나 남았는지 사진으로 확인한 김에 주문까지 할 수 있으면 좋겠더라고요. 그래서 사진 알림을 누르면 바로 주문서가 열리게 앱을 바꿨어요.</p>
+          </article>
+          <article>
+            <h3>앱을 만들다 웹까지 만든 이유</h3>
+            <p>새 기능을 내놓고 나면 사람들이 실제로 어떻게 쓰는지 살펴봐요. 다음에 어디를 고칠지 팀원들과 이야기하고 싶은데, 앱마다 이용 기록이 흩어져 있어 비교하기가 어려웠어요.</p>
+            <p>그래서 여러 앱의 이용 기록을 나란히 볼 수 있는 웹페이지를 직접 만들었어요. 지금은 사업팀과 개발팀이 함께 쓰고 있어요.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="split" id="packages" aria-labelledby="oss">
+        <h2 id="oss" lang="en">Open source</h2>
+        <div>
+          <p>앱을 만들다 다른 개발자도 쓸 만한 기능이 생기면 패키지로 묶어 공개해요.</p>
+          <ul>
+            <li><a href="https://pub.dev/packages/hangul_choseong_search">hangul_choseong_search <svg aria-hidden="true"><use href="#external"/></svg></a><p>‘ㅁㅇㅎ’만 입력해도 ‘모여행’을 찾을 수 있는 한글 초성 검색이에요.</p></li>
+            <li><a href="https://pub.dev/packages/world_holidays">world_holidays <svg aria-hidden="true"><use href="#external"/></svg></a><p>달력에 여러 나라의 공휴일을 표시할 때 써요.</p></li>
+            <li><a href="https://pub.dev/packages/social_signin_kit">social_signin_kit <svg aria-hidden="true"><use href="#external"/></svg></a><p>서비스마다 다른 소셜 로그인 버튼을 Flutter 위젯으로 모았어요.</p></li>
+            <li><a href="https://pub.dev/packages/korean_profanity">korean_profanity <svg aria-hidden="true"><use href="#external"/></svg></a><p>문장을 서버에 보내지 않고 기기에서 한국어 비속어를 찾아요.</p></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="wrap split">
+      <h2 lang="en">Contact</h2>
+      <div>
+        <p>앱을 써 본 이야기도, 베이스가 멋진 곡 추천도 반가워요.</p>
+        <a class="address" href="mailto:dlqjarksdo@gmail.com">dlqjarksdo@gmail.com <svg aria-hidden="true"><use href="#external"/></svg></a>
+        <div class="bottom">
+          <a href="https://github.com/beomq">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="#top">맨 위로 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <dialog aria-label="앱 화면 확대" closedby="any">
+      <form method="dialog"><button class="icon" autofocus aria-label="확대 화면 닫기" title="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></form>
+      <div class="screen"></div>
+      <div class="paging">
+        <button class="icon" aria-label="이전 화면" title="이전 화면" value="-1"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <output></output>
+        <button class="icon" aria-label="다음 화면" title="다음 화면" value="1"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </dialog>
+  </body>
+</html>
