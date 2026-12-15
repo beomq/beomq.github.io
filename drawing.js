@@ -1,7 +1,7 @@
+// @ts-check
 (() => {
   const button = document.querySelector('.drawing');
-  const canvas = button?.querySelector('canvas');
-  const pen = canvas?.getContext('2d');
+  const pen = button?.querySelector('canvas')?.getContext('2d');
   if (!(button instanceof HTMLButtonElement) || !pen) return;
 
   const shapes = [
@@ -10,8 +10,10 @@
     { count: 116, width: 141, height: 218, angle: .46, twist: 3.8, arc: false, dx: -162, dy: 185 },
   ];
   let index = 0;
+  let frame = 0;
 
-  const draw = () => {
+  /** @param {number} [drawn] */
+  const draw = (drawn = shapes[index].count) => {
     const light = document.documentElement.dataset.theme === 'light';
     const { count, width, height, angle, twist, arc, dx, dy } = shapes[index];
     pen.resetTransform();
@@ -20,7 +22,7 @@
     pen.scale(2.58, 2.58);
     pen.lineWidth = 1.1;
     pen.fillStyle = light ? '#faf9f608' : '#17171808';
-    for (let i = 0; i <= count; i++) {
+    for (let i = 0; i <= drawn; i++) {
       const progress = i / count;
       const offset = progress - .5;
       const x = arc ? dx * Math.sin(Math.PI * offset) : dx * offset;
@@ -35,19 +37,26 @@
       pen.stroke();
       pen.restore();
     }
-    button.setAttribute('aria-label', '다음 선 그림 보기, 현재 ' + (index + 1) + ' / ' + shapes.length);
   };
+  const label = () => button.setAttribute('aria-label', '다음 선 그림 보기, 현재 ' + (index + 1) + ' / ' + shapes.length);
 
+  label();
   draw();
   button.hidden = false;
   button.addEventListener('click', () => {
     index = (index + 1) % shapes.length;
-    draw();
-    pen.canvas.getAnimations().forEach(animation => animation.cancel());
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    pen.canvas.animate(reduce ? { opacity: [.75, 1] } : {
-      opacity: [.5, 1], transform: ['rotate(-6deg) scale(.95)', 'none'],
-    }, { duration: reduce ? 100 : 320, easing: 'ease-out' });
+    label();
+    cancelAnimationFrame(frame);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return draw();
+    const { count } = shapes[index];
+    const start = performance.now();
+    /** @param {number} now */
+    const stack = now => {
+      const time = Math.min(1, (now - start) / 640);
+      draw(Math.round(count * (1 - (1 - time) ** 3)));
+      if (time < 1) frame = requestAnimationFrame(stack);
+    };
+    frame = requestAnimationFrame(stack);
   });
-  new MutationObserver(draw).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+  new MutationObserver(() => draw()).observe(document.documentElement, { attributeFilter: ['data-theme'] });
 })();
