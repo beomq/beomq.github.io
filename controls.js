@@ -44,10 +44,12 @@
 })();
 
 (() => {
-  const gallery = document.querySelector('dialog');
-  const frame = gallery?.querySelector('.screen');
-  const caption = gallery?.querySelector('output');
-  if (!gallery || !frame || !caption) return;
+  const dialog = document.querySelector('dialog');
+  const heading = dialog?.querySelector('#app-name');
+  const copy = dialog?.querySelector('.story-copy');
+  const frame = dialog?.querySelector('.screen');
+  const caption = dialog?.querySelector('output');
+  if (!dialog?.showModal || !heading || !copy || !(frame instanceof HTMLAnchorElement) || !caption) return;
   /** @type {NodeListOf<HTMLImageElement>} */
   let slides;
   let index = 0;
@@ -62,26 +64,45 @@
       if (frame.contains(image)) frame.textContent = '이미지를 불러오지 못했습니다. 다른 화면을 선택해 주세요.';
     });
     image.src = source.src;
+    frame.href = source.src;
+    frame.setAttribute('aria-label', `${source.alt} 새 탭에서 크게 보기`);
     frame.replaceChildren(image);
     caption.value = `${source.alt} · ${index + 1} / ${slides.length}`;
   };
 
-  for (const link of document.querySelectorAll('.preview')) {
-    if (!(link instanceof HTMLAnchorElement)) continue;
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.addEventListener('click', event => {
+  for (const card of document.querySelectorAll('.projects article')) {
+    const preview = card.querySelector('.preview');
+    const name = card.querySelector('h3');
+    const details = card.querySelector('details');
+    const story = details?.querySelector('.story');
+    const links = card.querySelector('.links');
+    if (!(preview instanceof HTMLAnchorElement) || !name || !details || !story || !links) continue;
+
+    details.hidden = true;
+    preview.removeAttribute('title');
+    preview.setAttribute('aria-haspopup', 'dialog');
+    preview.setAttribute('aria-label', `${name.textContent} 자세히 보기`);
+    card.addEventListener('click', event => {
+      if (!(event instanceof MouseEvent) || !(event.target instanceof Element)) return;
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (event.target.closest('.links')) return;
+      if (!preview.contains(event.target) && window.getSelection()?.type === 'Range') return;
       event.preventDefault();
-      slides = link.querySelectorAll('img');
+      heading.replaceChildren(...Array.from(name.childNodes, node => node.cloneNode(true)));
+      copy.replaceChildren(story.cloneNode(true), links.cloneNode(true));
+      slides = preview.querySelectorAll('img');
       index = 0;
       show(0);
-      gallery.showModal();
+      preview.focus({ preventScroll: true });
+      dialog.showModal();
+      dialog.scrollTop = 0;
     });
   }
-  for (const button of gallery.querySelectorAll('.paging button')) {
+  for (const button of dialog.querySelectorAll('.paging button')) {
     if (button instanceof HTMLButtonElement) button.addEventListener('click', () => show(Number(button.value)));
   }
-  gallery.addEventListener('keydown', event => {
+  dialog.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     if (event.key === 'ArrowLeft') show(-1);
     if (event.key === 'ArrowRight') show(1);
   });
